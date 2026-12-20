@@ -86,6 +86,35 @@ def get_user(user_id):
     return jsonify(user), 200
 
 
+# UPDATE
+@app.route("/users/<int:user_id>", methods=["PUT"])
+def update_user(user_id):
+    user = find_user(user_id)
+    if user is None:
+        return jsonify({"error": "User not found"}), 404
+
+    data = request.get_json(silent=True)
+    error = validate_user_data(data)
+    if error:
+        return jsonify({"error": error}), 400
+    if email_exists(data["email"], exclude_id=user_id):
+        return jsonify({"error": "Email already exists"}), 409
+
+    user["name"] = data["name"].strip()
+    user["email"] = data["email"].strip()
+    user["age"] = data.get("age")
+    user["role"] = data.get("role", "student")
+    return jsonify(user), 200
+
+
+# DELETE
+@app.route("/users/<int:user_id>", methods=["DELETE"])
+def delete_user(user_id):
+    user = find_user(user_id)
+    if user is None:
+        return jsonify({"error": "User not found"}), 404
+    users.remove(user)
+    return jsonify({"message": "User deleted"}), 200
 
 
 if __name__ == "__main__":
