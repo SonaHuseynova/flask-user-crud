@@ -69,3 +69,10 @@ curl http://127.0.0.1:5000/users/1
 curl -X PUT http://127.0.0.1:5000/users/1 -H "Content-Type: application/json" -d '{"name": "Aysel Mammadova", "email": "aysel@example.com", "age": 21, "role": "admin"}'
 curl -X DELETE http://127.0.0.1:5000/users/1
 ```
+## Test example
+
+POST /users with this body:
+
+{"name": "Aysel", "email": "aysel@example.com", "age": 20, "role": "student"}
+
+A successful request returns 201 Created. A missing name or email returns 400 Bad Request, and an unknown id returns 404 Not Found.
